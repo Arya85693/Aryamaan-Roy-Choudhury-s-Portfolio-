@@ -34,6 +34,10 @@
   --on-secondary: 240 225 206;
   --up: 24 100 58;
   --down: 177 23 34;
+  /* Chart series (ATP, WTA). The brand navy reads as gray in a chart, so ATP is a truer blue of the same family.
+     Checked with the dataviz palette validator against this theme's surface: lightness, chroma, CVD, contrast. */
+  --chart-atp: 42 92 168; /* #2A5CA8 */
+  --chart-wta: 177 23 34; /* #B11722 */
 }
 
 :root[data-theme="dark"] {
@@ -58,6 +62,8 @@
   --on-secondary: 2 31 47;
   --up: 110 214 160;
   --down: 253 108 99;
+  --chart-atp: 72 149 198; /* #4895C6 */
+  --chart-wta: 232 91 83; /* #E85B53 */
 }
 
 @layer base {

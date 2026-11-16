@@ -42,7 +42,16 @@ function ProjectLinks({ project }: { project: Project }) {
 const HOME_STACK_LIMIT = 5;
 
 /** Stats: one row of three from sm up; on phones, one stat per line with its label beside it. */
-function FactGrid({ facts, className = "" }: { facts: NonNullable<Project["facts"]>; className?: string }) {
+export function FactGrid({
+  facts,
+  className = "",
+  valueWidth = "w-[4.5rem]",
+}: {
+  facts: NonNullable<Project["facts"]>;
+  className?: string;
+  /** Phone-width column for the numbers, so the labels beside them line up. Widen it for longer values. */
+  valueWidth?: string;
+}) {
   return (
     <dl
       className={`grid-cols-1 divide-y divide-line border-y border-line sm:grid-cols-3 sm:divide-x sm:divide-y-0 ${className}`}
@@ -53,7 +62,7 @@ function FactGrid({ facts, className = "" }: { facts: NonNullable<Project["facts
           className="flex flex-row-reverse items-baseline justify-end gap-3 py-3 sm:flex-col-reverse sm:items-start sm:gap-0 sm:px-5 sm:py-5 sm:first:pl-0"
         >
           <dt className="text-sm leading-snug text-paper-dim sm:mt-1 sm:text-xs">{fact.label}</dt>
-          <dd className="figures w-[4.5rem] shrink-0 font-display text-xl font-bold tracking-tight text-paper sm:w-auto sm:text-4xl">
+          <dd className={`figures ${valueWidth} shrink-0 font-display text-xl font-bold tracking-tight text-paper sm:w-auto sm:text-4xl`}>
             <CountUp value={fact.value} />
           </dd>
         </div>

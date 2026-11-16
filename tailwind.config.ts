@@ -47,6 +47,10 @@ const config: Config = {
           soft: "rgb(var(--secondary-soft) / <alpha-value>)",
         },
         "on-secondary": "rgb(var(--on-secondary) / <alpha-value>)",
+        chart: {
+          atp: "rgb(var(--chart-atp) / <alpha-value>)",
+          wta: "rgb(var(--chart-wta) / <alpha-value>)",
+        },
         up: "rgb(var(--up) / <alpha-value>)",
         down: "rgb(var(--down) / <alpha-value>)",
       },

@@ -8,7 +8,7 @@ import ImageCarousel from "@/components/ImageCarousel";
 import Honesty from "@/components/Honesty";
 import Reveal from "@/components/Reveal";
 import CountUp from "@/components/CountUp";
-import { ArrowLeft, ArrowRight, ArrowUpRight, GitHubIcon } from "@/components/Icons";
+import { ArrowLeft, ArrowRight, ArrowUpRight, FileIcon, GitHubIcon } from "@/components/Icons";
 
 type Params = { params: { slug: string } };
 
@@ -235,6 +235,28 @@ export default function ProjectPage({ params }: Params) {
                     </tbody>
                   </table>
                 </div>
+              </Reveal>
+            )}
+
+            {project.paper && (
+              <Reveal as="section" aria-labelledby="paper-heading" className="border-y border-line py-8">
+                <p className="eyebrow">Research paper</p>
+                <h2
+                  id="paper-heading"
+                  className="mt-2 font-display text-2xl font-semibold tracking-tight text-paper"
+                >
+                  {project.paper.title}
+                </h2>
+                <p className="mt-4 leading-relaxed text-paper-muted">{project.paper.summary}</p>
+                <p className="mt-3 text-sm text-paper-dim">{project.paper.meta.join(" · ")}</p>
+                <a
+                  href={project.paper.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-primary mt-6"
+                >
+                  <FileIcon /> Read Research Paper <ArrowUpRight className="nudge-ur h-4 w-4" />
+                </a>
               </Reveal>
             )}
 

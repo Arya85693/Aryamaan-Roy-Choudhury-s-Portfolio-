@@ -36,6 +36,8 @@ export type Project = {
   honesty?: string[];
   /** Steps of the system, drawn as a flow at the top of the case study. */
   pipeline?: { step: string; detail: string }[];
+  /** A research paper built on the project, linked from its case study. */
+  paper?: { title: string; summary: string; href: string; meta: string[] };
   live?: string;
   github?: string;
   codeOnRequest?: boolean;
@@ -92,6 +94,13 @@ export const projects: Project[] = [
       { step: "Locked forecasts", detail: "Append-only SQLite with a hash chain and a public Git ledger" },
       { step: "Website", detail: "Next.js reads verified snapshots and never computes in the browser" },
     ],
+    paper: {
+      title: "Do Players Choke in Big Matches? Evidence from 26 Years of Professional Tennis",
+      summary:
+        "A working paper that uses Matchup DNA’s calibrated Elo ratings to test whether players’ big-match records carry information the ratings miss. Across 130,460 matches they mostly look like chance, and past records did not improve out-of-sample forecasts of 7,476 later big matches, so the live model has no player-specific big-match adjustment.",
+      href: "/research/big-match-choking-paper.pdf",
+      meta: ["Working paper v4.0", "Not peer reviewed", "19 pages"],
+    },
     live: "https://www.matchupdna.com/",
     github: "https://github.com/Arya85693/matchup-dna",
     featured: true,
@@ -331,10 +340,44 @@ export const projects: Project[] = [
   },
 ];
 
-// Research & Technical Communication: ENGW3302 (Advanced Writing in the Technical Professions) coursework.
-// Kept apart from `projects` on purpose: these are writing and communication pieces, not software.
+// Research & Technical Communication: an independent working paper from Matchup DNA, then ENGW3302 (Advanced
+// Writing in the Technical Professions) coursework. Kept apart from `projects` on purpose: these are papers and
+// communication pieces, not software.
 
 export const researchCourse = "ENGW3302 Advanced Writing in the Technical Professions · Northeastern University";
+
+// The big-match ("do players choke?") working paper, built on Matchup DNA's Elo ratings. Every figure below is
+// quoted from v4.0 of the paper; update them together if the paper is revised.
+export const bigMatchPaper = {
+  id: "big-match-research",
+  category: "Independent research · Matchup DNA",
+  title: "Do Players Choke in Big Matches?",
+  subtitle: "Evidence from 26 years of professional tennis",
+  fullTitle: "Do Players Choke in Big Matches? Evidence from 26 Years of Professional Tennis",
+  // The paper's question (Introduction), in plain words.
+  researchQuestion: "Does a player’s record in big matches tell a forecast anything their Elo rating misses?",
+  description:
+    "Using 130,460 ATP and WTA matches from 2000 to May 2026, I compared every big-match result (semi-finals, finals, and late Grand Slam rounds) with a calibrated Elo forecast. I tested whether players differ by more than chance, simulated how large a trait the tests could miss, and checked whether past big-match records would have improved forecasts of later ones.",
+  // The abstract's conclusion, without overstating it: a modest trait is not ruled out.
+  finding:
+    "Big-match records vary about as much as chance predicts, and adding a player’s past big-match or clutch record did not improve out-of-sample forecasts. A modest trait can’t be ruled out. The one pattern that held up is tour-wide: Elo is more overconfident in WTA big matches than in regular ones.",
+  facts: [
+    { value: "130,460", label: "matches analysed, 2000–2026" },
+    { value: "7,476", label: "big matches forecast out of sample" },
+    { value: "0 of 18", label: "trait tests significant after correction" },
+  ],
+  skills: ["Statistical Inference", "Simulation & Power Analysis", "Out-of-Sample Evaluation", "Python", "Technical Writing"],
+  meta: ["Working paper v4.0", "Not peer reviewed", "19 pages"],
+  pdf: "/research/big-match-choking-paper.pdf",
+  // Figure 3 of the paper: variance of players' mean residuals ÷ the variance chance alone would produce.
+  // Players with at least 10 matches of each kind; p from 2,000 simulations.
+  varianceRatios: [
+    { group: "Finals only", atp: 1.07, wta: 1.16 },
+    { group: "Semi-finals and finals", atp: 1.04, wta: 1.0 },
+    { group: "All big matches", atp: 1.1, wta: 0.93 },
+    { group: "Regular matches", note: "reference", atp: 1.03, wta: 1.3 },
+  ],
+};
 
 // The paper the infographic adapts. On the site it is the supporting piece: linked from the bottom of the
 // infographic card, with its research question shown up front.
@@ -529,8 +572,8 @@ export const skills: SkillGroup[] = [
   },
   {
     label: "Data & quantitative",
-    items: ["pandas", "NumPy", "scikit-learn", "LightGBM", "Logistic regression", "Elo ratings", "Calibration & backtesting", "Monte Carlo simulation", "Excel modeling"],
-    evidence: "Used for the Matchup DNA models and market backtests, the Hoops Stock Market pricing, and my internship at Weiss Asset Management.",
+    items: ["pandas", "NumPy", "scikit-learn", "LightGBM", "Logistic regression", "Elo ratings", "Calibration & backtesting", "Hypothesis testing & power analysis", "Monte Carlo simulation", "Excel modeling"],
+    evidence: "Used for the Matchup DNA models, market backtests, and big-match research paper, the Hoops Stock Market pricing, and my internship at Weiss Asset Management.",
   },
   {
     label: "Web & backend",
@@ -580,7 +623,7 @@ export const skills: SkillGroup[] = [
       "Datawrapper",
     ],
     evidence:
-      "From my ENGW3302 research paper on wearable sports technology and the eight-panel infographic I adapted from it for athletes and coaches. Its injury-risk chart was made in Datawrapper.",
+      "From my working paper on choking in big tennis matches, my ENGW3302 research paper on wearable sports technology, and the eight-panel infographic I adapted from it for athletes and coaches. The infographic’s injury-risk chart was made in Datawrapper.",
     wide: true,
   },
 ];
