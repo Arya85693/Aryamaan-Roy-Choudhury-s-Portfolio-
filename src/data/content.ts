@@ -99,7 +99,7 @@ export const projects: Project[] = [
       summary:
         "A working paper that uses Matchup DNA’s calibrated Elo ratings to test whether players’ big-match records carry information the ratings miss. Across 130,460 matches they mostly look like chance, and past records did not improve out-of-sample forecasts of 7,476 later big matches, so the live model has no player-specific big-match adjustment.",
       href: "/research/big-match-choking-paper.pdf",
-      meta: ["Working paper v4.0", "Not peer reviewed", "19 pages"],
+      meta: ["Working paper v4.1", "Not peer reviewed", "23 pages"],
     },
     live: "https://www.matchupdna.com/",
     github: "https://github.com/Arya85693/matchup-dna",
@@ -347,15 +347,16 @@ export const projects: Project[] = [
 export const researchCourse = "ENGW3302 Advanced Writing in the Technical Professions · Northeastern University";
 
 // The big-match ("do players choke?") working paper, built on Matchup DNA's Elo ratings. Every figure below is
-// quoted from v4.0 of the paper; update them together if the paper is revised.
+// quoted from v4.1 of the paper (v4.1 was an editorial revision; no result changed from v4.0); update them together if the paper is revised.
 export const bigMatchPaper = {
   id: "big-match-research",
   category: "Independent research · Matchup DNA",
   title: "Do Players Choke in Big Matches?",
   subtitle: "Evidence from 26 years of professional tennis",
   fullTitle: "Do Players Choke in Big Matches? Evidence from 26 Years of Professional Tennis",
-  // The paper's question (Introduction), in plain words.
-  researchQuestion: "Does a player’s record in big matches tell a forecast anything their Elo rating misses?",
+  // The paper's question, as its abstract puts it.
+  researchQuestion:
+    "Do some tennis players perform better or worse in big matches than their ratings predict, and would knowing this improve match forecasts?",
   description:
     "Using 130,460 ATP and WTA matches from 2000 to May 2026, I compared every big-match result (semi-finals, finals, and late Grand Slam rounds) with a calibrated Elo forecast. I tested whether players differ by more than chance, simulated how large a trait the tests could miss, and checked whether past big-match records would have improved forecasts of later ones.",
   // The abstract's conclusion, without overstating it: a modest trait is not ruled out.
@@ -367,7 +368,7 @@ export const bigMatchPaper = {
     { value: "0 of 18", label: "trait tests significant after correction" },
   ],
   skills: ["Statistical Inference", "Simulation & Power Analysis", "Out-of-Sample Evaluation", "Python", "Technical Writing"],
-  meta: ["Working paper v4.0", "Not peer reviewed", "19 pages"],
+  meta: ["Working paper v4.1", "Not peer reviewed", "23 pages"],
   pdf: "/research/big-match-choking-paper.pdf",
   // Figure 3 of the paper: variance of players' mean residuals ÷ the variance chance alone would produce.
   // Players with at least 10 matches of each kind; p from 2,000 simulations.
