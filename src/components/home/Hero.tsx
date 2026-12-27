@@ -53,7 +53,7 @@ export default function Hero() {
           <div className="lg:col-span-6">
             <p className="max-w-xl text-lg leading-relaxed text-paper-muted">
               I study Computer Engineering and Computer Science at Northeastern. Most of what I build has to do with
-              sports and data. The newest is{" "}
+              sports and data. My main project is{" "}
               <Link href="/projects/matchup-dna" className="link-underline text-paper">
                 Matchup DNA
               </Link>
