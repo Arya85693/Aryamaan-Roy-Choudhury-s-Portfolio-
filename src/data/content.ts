@@ -576,6 +576,13 @@ export const experience: Experience[] = [
 
 export const leadership = [
   {
+    org: "The Sports Analytics Club",
+    role: "President (formerly Vice President)",
+    period: "Aug 2026 – Present",
+    detail:
+      "Run the club with three other executive board members. Coordinated four hands-on workshops on data analysis and statistical modeling, and organized members into semester-long sports analytics project groups.",
+  },
+  {
     org: "Northeastern University Oakland",
     role: "Student Programming Board",
     period: "Sep 2024 – Dec 2024",
@@ -596,13 +603,13 @@ export const education = {
   degree: "B.S. Computer Engineering and Computer Science",
   location: "Boston, MA",
   graduation: "May 2028",
-  gpa: "3.81 / 4.00",
+  gpa: "3.83 / 4.00",
   program: "Global Scholars Program — Oakland & London, Sep 2024 – May 2025",
   coursework: [
-    "Circuits and Signals",
-    "Analysis of Random Phenomena",
     "Algorithms and Data",
-    "Logic and Computation",
+    "Introduction to Databases",
+    "Computer Systems",
+    "Analysis of Random Phenomena",
   ],
   honors: ["Dean’s List — Fall 2025, Spring 2026", "Eta Kappa Nu — inducted March 2026"],
   certificates: [
