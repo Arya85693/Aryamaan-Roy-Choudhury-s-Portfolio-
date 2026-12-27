@@ -315,6 +315,13 @@ export const projects: Project[] = [
     github: "https://github.com/Arya85693/pitchsidegm",
     images: [
       {
+        src: "/project-images/pitchsidegm-new-game.png",
+        alt: "PitchsideGM new game screen: a choice of starting in summer 2026 or from today’s real table, three difficulty levels, and Borussia Dortmund selected with its board expectations, best players, and transfer budget",
+        width: 1506,
+        height: 1131,
+        frameUrl: "pitchsidegm.com/new",
+      },
+      {
         src: "/project-images/pitchsidegm-live.png",
         alt: "PitchsideGM live match in the 3D view: Dortmund 0–0 Mainz after 60 minutes, with the momentum bar, live stats including expected goals of 0.84 to 0.25, a text commentary feed, and player ratings beside the pitch",
         width: 1690,
